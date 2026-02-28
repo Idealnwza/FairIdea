@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FairIdea ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(45deg, #ff99cc, #ff66b2, #ff3385);
+      background-size: 400% 400%;
+      animation: bgMove 6s infinite alternate;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: left; }
+      100% { background-position: right; }
+    }
+
+    h1 {
+      font-size: 55px;
+      color: white;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    p {
+      font-size: 22px;
+      color: white;
+    }
+
+    img {
+      width: 280px;
+      border-radius: 20px;
+      margin-top: 20px;
+      transition: 0.4s;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    img:hover {
+      transform: scale(1.15) rotate(5deg);
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      background-color: white;
+      color: #ff3399;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #ffccdd;
+      transform: scale(1.1);
+    }
+
+    /* หัวใจลอย */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 24px;
+      animation: float 5s linear infinite;
+      color: white;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>กดรูปจิ</h1>
+  <p>รักกันตลอดปุย </p>
+
+  <a href="https://www.youtube.com/watch?v=1QkX7Qetu2Q" target="_blank">
+    <img src="https://media.discordapp.net/attachments/1464875934162092201/1477253672302936074/5A82B622-4B3F-43DC-BE2D-748E22A7118F.jpg?ex=69a41731&is=69a2c5b1&hm=3c180ee399033da54c6f80d43fb6396dbcbcbd2f629b2aee48a1740f3b4d1625&=&format=webp&width=614&height=960">
+  </a>
+
+  <button onclick="showLove()">กดตรงนี้</button>
+
+  <script>
+    function showLove() {
+      alert("อยู่กับพี่ไปนาน ๆ นะ น้อน 💕");
+    }
+
+    // สร้างหัวใจลอย
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 20 + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }, 500);
+  </script>
+
+</body>
+</html>
